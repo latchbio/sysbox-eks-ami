@@ -555,4 +555,15 @@ build {
       "sudo udevadm trigger"
     ]
   }
+
+  provisioner "shell" {
+    inline_shebang = "/usr/bin/env bash"
+    inline = [
+      "sudo iptables -P INPUT ACCEPT",
+      "sudo iptables -P FORWARD ACCEPT",
+      "sudo iptables -P OUTPUT ACCEPT",
+      "sudo iptables -F",
+    ]
+  }
+
 }
