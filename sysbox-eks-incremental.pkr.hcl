@@ -90,6 +90,13 @@ source "amazon-ebs" "ubuntu-eks" {
     delete_on_termination = true
   }
 
+  # Packer asks for IMDSv1 by default, and the org policy rejects that launch.
+  metadata_options {
+    http_endpoint               = "enabled"
+    http_tokens                 = "required"
+    http_put_response_hop_limit = 1
+  }
+
   region        = "us-west-2"
   instance_type = "t2.micro"
   ssh_username  = "ubuntu"
